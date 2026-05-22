@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XXX - 施工队总工程师 | 个人官网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: #1a365d;
+            color: white;
+            padding: 18px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 16px;
+        }
+        .nav-menu a:hover {
+            color: #ffc107;
+        }
+
+        /* 横幅 */
+        .banner {
+            margin-top: 70px;
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://img0.baidu.com/it/u=889535169,2534304220&fm=253&fmt=auto&app=138&f=JPEG?w=889&h=500');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .banner-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        .banner-content p {
+            font-size: 20px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            color: #1a365d;
+            margin-bottom: 45px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: #ffc107;
+            display: block;
+            margin: 12px auto 0;
+        }
+
+        /* 个人简介 */
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .about-img img {
+            width: 260px;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+        }
+        .about-text strong {
+            color: #1a365d;
+            font-size: 18px;
+        }
+
+        /* 工程项目卡片 */
+        .project-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .project-info {
+            padding: 20px;
+        }
+        .project-info h3 {
+            color: #1a365d;
+            margin-bottom: 8px;
+        }
+        .project-info p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 资质 & 技术成果 */
+        .info-list {
+            background: #f7f9fc;
+            padding: 30px;
+            border-radius: 8px;
+            line-height: 2;
+            font-size: 16px;
+        }
+        .info-list li {
+            list-style: none;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .info-list li::before {
+            content: "■";
+            color: #1a365d;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 联系方式 */
+        .contact {
+            background: #1a365d;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .contact p {
+            font-size: 18px;
+            margin: 12px 0;
+        }
+
+        /* 底部 */
+        .footer {
+            background: #112440;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="header">
+    <div class="nav">
+        <div class="logo">ykl </div>
+        <div class="nav-menu">
+            <a href="#about">个人简介</a>
+            <a href="#project">工程业绩</a>
+            <a href="#qualification">专业资质</a>
+            <a href="#tech">技术成果</a>
+            <a href="#contact">联系我们</a>
+        </div>
+    </div>
+</div>
+
+<!-- 横幅 -->
+<div class="banner">
+    <div class="banner-content">
+        <h1>ykl</h1>
+        <p>资深施工队总工程师 | 20年建筑施工管理经验 | 专注大型隧道、市政、桥梁工程技术管控</p>
+    </div>
+</div>
+
+<!-- 个人简介 -->
+<div class="container" id="about">
+    <h2 class="section-title">个人简介</h2>
+    <div class="about">
+        <div class="about-img">
+            <img src="" alt="总工程师照片">
+        </div>
+        <div class="about-text">
+            <strong>ykl / 总工程师</strong><br><br>
+            从事建筑施工行业20年，历任多个施工项目技术负责人、总工程师，主持完成隧道、市政、桥梁等各类重点工程30余项，精通施工组织设计、图纸会审、技术交底、质量管控、安全方案编制、新工艺推广等全流程技术管理工作。<br><br>
+            秉持“技术先行、质量为本、安全可控”的管理理念，具备极强的现场问题解决能力、大型项目统筹能力与技术创新能力，多次荣获优秀工程师、技术标兵等荣誉称号。
+        </div>
+    </div>
+</div>
+
+<!-- 工程业绩 -->
+<div class="container" id="project" style="background: #f7f9fc;">
+    <h2 class="section-title">经典工程项目</h2>
+    <div class="project-box">
+        <div class="project-card">
+            <img src="https://img0.baidu.com/it/u=1035736929,3312134609&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="住宅项目">
+            <div class="project-info">
+                <h3>XX隧道（xx m）</h3>
+                <p>担任项目总工程师，负责施工方案、进度管控、技术攻关。</p>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="https://img1.baidu.com/it/u=2561770560,321062510&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="市政道路">
+            <div class="project-info">
+                <h3>XX市政主干道工程（xx km）</h3>
+                <p>主持路基、路面、管网施工技术管理，解决软基处理难题。</p>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="https://img2.baidu.com/it/u=175071218,4231511009&fm=253&fmt=auto&app=138&f=JPEG?w=600&h=400" alt="桥梁工程">
+            <div class="project-info">
+                <h3>XX跨河大桥工程</h3>
+                <p>负责箱梁施工、支架验算、监测方案，项目实现零安全事故、零质量缺陷。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 专业资质 -->
+<div class="container" id="qualification">
+    <h2 class="section-title">专业资质与荣誉</h2>
+    <ul class="info-list">
+        <li>高级工程师（建筑工程专业）</li>
+        <li>一级注册建造师（建筑工程/市政公用工程）</li>
+        <li>安全考核合格证书（A证）</li>
+        <li>市级优秀总工程师（2022年度）</li>
+        <li>省级优质工程技术负责人（3项）</li>
+        <li>施工工法专利获得者（2项）</li>
+    </ul>
+</div>
+
+<!-- 技术成果 -->
+<div class="container" id="tech" style="background: #f7f9fc;">
+    <h2 class="section-title">技术成果</h2>
+    <ul class="info-list">
+        <li>主持编制《高支模施工安全专项方案》企业标准工法</li>
+        <li>发表《装配式建筑现场施工关键技术》等专业论文3篇</li>
+        <li>推广应用BIM技术、盘扣式支架、智能监测等新工艺</li>
+        <li>解决大体积混凝土裂缝、深基坑支护、防水防渗等技术难题</li>
+        <li>负责项目技术培训、交底、人才培养工作</li>
+    </ul>
+</div>
+
+<!-- 联系方式 -->
+<div class="contact" id="contact">
+    <h2 class="section-title" style="color:white;">联系我</h2>
+    <p>📞 联系电话：000 0000 0000</p>
+    <p>📧 邮箱：gongcheng@163.com</p>
+    <p>📍 所在地区：XX省XX市</p>
+    <p>💼 承接范围：施工技术顾问、项目总工托管、方案编制、技术攻关</p>
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+    <p>© ykl</p>
+</div>
+
+</body>
+</html>
